@@ -4,7 +4,7 @@ const axios = require('axios')
 
 exports.getWeather= async (req,res)=>{
     try {
-        const {city} = req.body
+        const city = req.query.city
 
         const response = await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${process.env.api}`)
         // console.log(data);
@@ -19,7 +19,7 @@ exports.getWeather= async (req,res)=>{
             message:`current weather condition in ${entry.cityName}`,
             data: entry 
             })
-            
+
     } catch (error) {
          if (error.response) {
                 if (error.response.status === 404) {
